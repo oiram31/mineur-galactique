@@ -2,7 +2,7 @@
 // Pour changer de thème (pirate, potager…), il suffit de modifier ce fichier.
 
 export const CONFIG = {
-  version: '1.0.0',
+  version: '1.1.0',
   title: 'Mineur Galactique',
   creator: 'Thomas',
   saveKey: 'mineur-galactique-save',
@@ -30,6 +30,14 @@ export const CONFIG = {
   offline: { rate: 0.5, capHours: 2, minSeconds: 60, doublerGems: 5 },
   hiddenAfterSeconds: 60,       // appli cachée plus longtemps : compté comme hors ligne
 
+  // Images (fournies par le créateur) ; sans elles, le jeu redessine tout en SVG
+  images: {
+    asteroid: 'images/asteroide.png',
+    meteor: 'images/meteorite.png',
+    comet: 'images/comete.png',
+    background: 'images/fond.webp',
+  },
+
   // ---------- Couches ----------
   layers: [
     { name: 'Croûte de poussière', start: 0, mult: 1, color: '#8a8d93', ore: 'Fer' },
@@ -46,25 +54,25 @@ export const CONFIG = {
 
   // ---------- Générateurs ----------
   generators: [
-    { id: 'eclaireur', name: 'Drone éclaireur', cost: 15, prod: 0.1, icon: '🛰️', color: '#9be7ff', desc: 'Petit drone qui gratte la surface',
+    { id: 'eclaireur', name: 'Drone éclaireur', cost: 15, prod: 0.1, image: 'images/gen1.png', icon: '🛰️', color: '#9be7ff', desc: 'Petit drone qui gratte la surface',
       techs: ['Batteries graphène', 'Capteurs sismiques', 'Essaim coordonné'] },
-    { id: 'foreur', name: 'Drone foreur', cost: 100, prod: 1, icon: '🚁', color: '#ffd166', desc: 'Perce des puits de quelques mètres',
+    { id: 'foreur', name: 'Drone foreur', cost: 100, prod: 1, image: 'images/gen2.png', icon: '🚁', color: '#ffd166', desc: 'Perce des puits de quelques mètres',
       techs: ['Mèches en diamant', 'Refroidissement liquide', 'Forage en grappe'] },
-    { id: 'excavatrice', name: 'Excavatrice', cost: 1100, prod: 8, icon: '🚜', color: '#ff9f43', desc: 'Engin à chenilles qui avale la roche',
+    { id: 'excavatrice', name: 'Excavatrice', cost: 1100, prod: 8, image: 'images/gen3.png', icon: '🚜', color: '#ff9f43', desc: 'Engin à chenilles qui avale la roche',
       techs: ['Chenilles renforcées', 'Godets géants', 'Pilote automatique'] },
-    { id: 'plateforme', name: 'Plateforme minière', cost: 12000, prod: 47, icon: '🏗️', color: '#c8d6e5', desc: "Base posée sur l'astéroïde",
+    { id: 'plateforme', name: 'Plateforme minière', cost: 12000, prod: 47, image: 'images/gen4.png', icon: '🏗️', color: '#c8d6e5', desc: "Base posée sur l'astéroïde",
       techs: ['Modules empilables', 'Ascenseur de fret', 'Colonie de mineurs'] },
-    { id: 'raffinerie', name: 'Raffinerie orbitale', cost: 130000, prod: 260, icon: '🛸', color: '#54a0ff', desc: 'Tourne autour et raffine le minerai',
+    { id: 'raffinerie', name: 'Raffinerie orbitale', cost: 130000, prod: 260, image: 'images/gen5.png', icon: '🛸', color: '#54a0ff', desc: 'Tourne autour et raffine le minerai',
       techs: ['Fours à fusion', 'Tri magnétique', 'Raffinage quantique'] },
-    { id: 'vaisseau', name: 'Vaisseau-usine', cost: 1.4e6, prod: 1400, icon: '🚀', color: '#ff6b6b', desc: 'Usine volante géante',
+    { id: 'vaisseau', name: 'Vaisseau-usine', cost: 1.4e6, prod: 1400, image: 'images/gen6.png', icon: '🚀', color: '#ff6b6b', desc: 'Usine volante géante',
       techs: ['Soutes agrandies', 'Chaîne robotisée', 'Flotte jumelle'] },
-    { id: 'station', name: 'Station de forage', cost: 2e7, prod: 7800, icon: '🗼', color: '#1dd1a1', desc: 'Tour de forage plantée en profondeur',
+    { id: 'station', name: 'Station de forage', cost: 2e7, prod: 7800, image: 'images/gen7.png', icon: '🗼', color: '#1dd1a1', desc: 'Tour de forage plantée en profondeur',
       techs: ['Trépan géant', 'Puits sans fond', 'Réseau de stations'] },
-    { id: 'canon', name: 'Canon à plasma', cost: 3.3e8, prod: 44000, icon: '🔫', color: '#ff9ff3', desc: 'Fait fondre la roche à distance',
+    { id: 'canon', name: 'Canon à plasma', cost: 3.3e8, prod: 44000, image: 'images/gen8.png', icon: '🔫', color: '#ff9ff3', desc: 'Fait fondre la roche à distance',
       techs: ['Lentilles focalisantes', 'Tir continu', 'Plasma stellaire'] },
-    { id: 'moissonneuse', name: 'Moissonneuse stellaire', cost: 5.1e9, prod: 260000, icon: '🌟', color: '#feca57', desc: 'Aspire la matière des étoiles voisines',
+    { id: 'moissonneuse', name: 'Moissonneuse stellaire', cost: 5.1e9, prod: 260000, image: 'images/gen9.png', icon: '🌟', color: '#feca57', desc: 'Aspire la matière des étoiles voisines',
       techs: ['Voiles solaires', 'Bras gravitationnels', "Moisson d'étoiles"] },
-    { id: 'trounoir', name: 'Trou noir apprivoisé', cost: 7.5e10, prod: 1.6e6, icon: '🕳️', color: '#a55eea', desc: "Avale des morceaux entiers d'astéroïde",
+    { id: 'trounoir', name: 'Trou noir apprivoisé', cost: 7.5e10, prod: 1.6e6, image: 'images/gen10.png', icon: '🕳️', color: '#a55eea', desc: "Avale des morceaux entiers d'astéroïde",
       techs: ['Horizon stabilisé', 'Spaghettification contrôlée', 'Singularité domestique'] },
   ],
   // Technologies : déblocage à N exemplaires, prix = prix de départ × facteur

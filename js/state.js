@@ -32,7 +32,7 @@ export function newState(now = Date.now()) {
     missions: { day: '', list: [], bonusClaimed: false },
     today: { day: '', tapGems: 0, playTime: 0, ore: 0, depthGain: 0 },
     cosmetics: { owned: [], asteroid: '', drones: '', bg: '' },
-    settings: { sound: true, music: false, vibration: true, notation: 'standard', eco: false },
+    settings: { sound: true, volume: 0.7, music: false, musicVolume: 0.5, vibration: true, notation: 'standard', eco: false, floatingText: true, confirmJump: true },
     tutorial: { step: 0, done: false, novelty: {} },
     finished: false,
     lastSeen: now,

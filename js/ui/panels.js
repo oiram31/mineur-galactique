@@ -109,7 +109,7 @@ const drones = {
         return null;
       }
       const r = { count: h('span', { class: 'count' }), prod: line(), tierText: line(), bar: h('div'), btn: buyButton(() => ui.buyGen(i)) };
-      out.push(card({ icon: g.icon, name: g.name, count: r.count, lines: [line(g.desc), r.prod, r.tierText],
+      out.push(card({ icon: g.image ? h('img', { src: g.image, alt: '', draggable: 'false' }) : g.icon, name: g.name, count: r.count, lines: [line(g.desc), r.prod, r.tierText],
         extra: h('div', { class: 'tier' }, r.bar), button: r.btn }));
       return r;
     });
@@ -329,26 +329,43 @@ function looksView(s) {
   return out;
 }
 
-function settingsView(s) {
+// Paramètres complets : utilisés dans l'onglet Plus et dans la fenêtre ⚙️
+function slider(label, value, oninput) {
+  const out = h('span', { class: 'slider-value' }, Math.round(value * 100) + ' %');
+  const input = h('input', { type: 'range', min: 0, max: 100, value: Math.round(value * 100), 'aria-label': label,
+    oninput: e => { out.textContent = e.target.value + ' %'; oninput(e.target.value / 100); } });
+  return h('div', { class: 'toggle-row' }, h('span', {}, label), h('div', { class: 'slider' }, input, out));
+}
+
+export function settingsView(s) {
   const st = s.settings;
   const notation = h('select', { 'aria-label': 'Notation des nombres', onchange: e => { st.notation = e.target.value; ui.refresh(); } },
-    h('option', { value: 'standard', selected: st.notation === 'standard' }, 'Lettres (1,23 M)'),
-    h('option', { value: 'scientific', selected: st.notation === 'scientific' }, 'Scientifique (1,23e6)'));
+    h('option', { value: 'standard', selected: st.notation === 'standard' }, 'Lettres'),
+    h('option', { value: 'scientific', selected: st.notation === 'scientific' }, 'Scientifique'));
   const exportArea = h('textarea', { readonly: true, 'aria-label': 'Texte de sauvegarde', hidden: true });
   const importArea = h('textarea', { 'aria-label': 'Coller une sauvegarde', placeholder: 'Colle ici un texte de sauvegarde' });
   return [
-    h('h2', {}, 'Réglages'),
-    toggleRow('Son', st.sound, v => { st.sound = v; ui.applySettings(); }),
+    h('h2', {}, 'Son'),
+    toggleRow('Effets sonores', st.sound, v => { st.sound = v; ui.applySettings(); }),
+    slider('Volume des effets', st.volume, v => { st.volume = v; ui.applySettings(); }),
     toggleRow("Musique d'ambiance", st.music, v => { st.music = v; ui.applySettings(); }),
-    toggleRow('Vibration', st.vibration, v => { st.vibration = v; }),
-    toggleRow('Économie de batterie (moins d\'animations)', st.eco, v => { st.eco = v; ui.applySettings(); }),
+    slider('Volume de la musique', st.musicVolume, v => { st.musicVolume = v; ui.applySettings(); }),
+    h('h2', {}, 'Affichage'),
     h('div', { class: 'toggle-row' }, h('span', {}, 'Nombres'), h('div', { style: 'width:55%' }, notation)),
+    toggleRow("Nombres qui s'envolent au tap", st.floatingText, v => { st.floatingText = v; }),
+    toggleRow("Économie de batterie (moins d'animations)", st.eco, v => { st.eco = v; ui.applySettings(); }),
+    toggleRow('Vibration', st.vibration, v => { st.vibration = v; }),
+    h('h2', {}, 'Jeu'),
+    toggleRow('Confirmer avant un saut hyperespace', st.confirmJump, v => { st.confirmJump = v; }),
+    h('button', { class: 'btn secondary wide', onclick: () => ui.restartTutorial() }, 'Revoir le tutoriel'),
     h('h2', {}, 'Sauvegarde'),
+    h('button', { class: 'btn secondary wide', onclick: () => ui.saveNow() }, 'Sauvegarder maintenant'),
+    h('div', { style: 'height:8px' }),
     h('button', { class: 'btn secondary wide', onclick: () => { exportArea.hidden = false; exportArea.value = ui.exportText(); exportArea.select(); navigator.clipboard?.writeText(exportArea.value).catch(() => {}); } }, 'Exporter (copier le texte)'),
     exportArea, h('div', { style: 'height:8px' }), importArea,
     h('button', { class: 'btn secondary wide', onclick: () => ui.importText(importArea.value) }, 'Importer'),
     h('h2', {}, 'Zone dangereuse'),
-    h('button', { class: 'btn danger wide', onclick: () => ui.confirmErase() }, 'Tout effacer'),
+    h('button', { class: 'btn danger wide', onclick: () => ui.confirmErase() }, 'Tout effacer et recommencer'),
     h('h2', {}, 'À propos'),
     h('button', { class: 'btn secondary wide', onclick: () => ui.showCredits() }, 'Crédits'),
     h('p', { class: 'hint' }, `${C.title} · version ${C.version} · créé par ${C.creator}`),

@@ -60,8 +60,17 @@ function crackSVG(r, lava) {
   return out;
 }
 
+// Image fournie, teintée à la couleur de la couche (multiplication, puis éclaircie)
+function imageAsteroid(color) {
+  return {
+    defs: `<filter id="ast-tint" color-interpolation-filters="sRGB"><feFlood flood-color="${color}" result="c"/><feBlend in="c" in2="SourceGraphic" mode="multiply" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in" result="t"/><feComponentTransfer in="t"><feFuncR type="linear" slope="1.4"/><feFuncG type="linear" slope="1.4"/><feFuncB type="linear" slope="1.4"/></feComponentTransfer></filter>`,
+    body: `<image href="${C.images.asteroid}" x="-98" y="-98" width="196" height="196" filter="url(#ast-tint)"/>`,
+  };
+}
+
 export function renderAsteroid({ skin, layerColor, layerColor2, seed }) {
   const r = rng(seed + 7);
+  const img = !skin && C.images?.asteroid ? imageAsteroid(layerColor) : null;
   const fill = skin ? skin.fill : layerColor;
   const fill2 = skin ? skin.fill : (layerColor2 || layerColor);
   asteroidBtn.style.setProperty('--rim', skin ? layerColor : '#0006');
@@ -69,10 +78,11 @@ export function renderAsteroid({ skin, layerColor, layerColor2, seed }) {
     <defs>
       <linearGradient id="ast-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${fill}"/><stop offset="1" stop-color="${fill2}"/></linearGradient>
       <radialGradient id="ast-shade" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+      ${img ? img.defs : ''}
     </defs>
-    ${shapeSVG(skin?.shape, r)}
+    ${img ? img.body : shapeSVG(skin?.shape, r)}
     ${crackSVG(r, skin?.shape === 'lava')}
-    <circle r="88" fill="url(#ast-shade)" pointer-events="none"/>
+    ${img ? '' : '<circle r="88" fill="url(#ast-shade)" pointer-events="none"/>'}
   </svg>`;
   cracks.length = 0;
   cracks.push(...asteroidBtn.querySelectorAll('.crack'));
@@ -214,7 +224,7 @@ function elCenter(el) {
 let meteorEl = null;
 export function showMeteor(seconds, onCatch) {
   hideMeteor();
-  meteorEl = h('button', { class: 'meteor', 'aria-label': 'Météorite dorée : touche-la !', html: METEOR_SVG });
+  meteorEl = h('button', { class: 'meteor', 'aria-label': 'Météorite dorée : touche-la !', html: C.images?.meteor ? `<img src="${C.images.meteor}" alt="" draggable="false">` : METEOR_SVG });
   meteorEl.addEventListener('pointerdown', e => { e.preventDefault(); const p = elCenter(meteorEl); onCatch(p); });
   eventLayer.append(meteorEl);
   flyAcross(meteorEl, seconds);
@@ -226,7 +236,7 @@ let cometEls = [];
 export function showSwarm(cfg, onCatch) {
   hideSwarm();
   for (let k = 0; k < cfg.count; k++) {
-    const el = h('button', { class: 'comet', 'aria-label': 'Comète', html: COMET_SVG });
+    const el = h('button', { class: 'comet', 'aria-label': 'Comète', html: C.images?.comet ? `<img src="${C.images.comet}" alt="" draggable="false">` : COMET_SVG });
     el.addEventListener('pointerdown', e => { e.preventDefault(); const p = elCenter(el); el.remove(); onCatch(p); });
     eventLayer.append(el);
     flyAcross(el, cfg.duration * 0.45, (k / cfg.count) * cfg.duration * 0.5);

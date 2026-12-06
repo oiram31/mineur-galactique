@@ -8,13 +8,13 @@ import * as S from './shop.js';
 import { load, save, exportSave, importSave, newState } from './state.js';
 import { checkAchievements, unlock } from './achievements.js';
 import { formatNumber } from './format.js';
-import { sfx, setSound, setMusic, unlockAudio } from './audio.js';
+import { sfx, setSound, setMusic, setVolumes, unlockAudio } from './audio.js';
 import { $, h, banner, vibrate, modalOpen, openModal } from './ui/dom.js';
 import * as Scene from './ui/scene.js';
 import { updateTopbar } from './ui/topbar.js';
-import { PANELS, setupPanels, badges } from './ui/panels.js';
+import { PANELS, setupPanels, badges, settingsView } from './ui/panels.js';
 import * as M from './ui/modals.js';
-import { initTutorial, checkNovelties } from './ui/tutorial.js';
+import { initTutorial, checkNovelties, restartTutorial } from './ui/tutorial.js';
 
 // ---------- État ----------
 const loaded = load();
@@ -39,6 +39,7 @@ function applyLook() {
 }
 function applySettings() {
   setSound(s.settings.sound);
+  setVolumes(s.settings.volume, s.settings.musicVolume);
   setMusic(s.settings.music);
   Scene.setEco(s.settings.eco);
 }
@@ -119,7 +120,7 @@ setupPanels({
   buyTapUp: k => bought(G.buyTapUp(s, k)),
   buyTech: (i, j) => bought(G.buyTech(s, i, j)),
   buyAtelier: id => bought(G.buyAtelier(s, id)),
-  confirmJump: () => M.jumpModal(s, doJump),
+  confirmJump: () => (s.settings.confirmJump ? M.jumpModal(s, doJump) : doJump()),
   confirmWormhole: () => M.wormholeModal(s, doWormhole),
   claimDaily: () => {
     const r = D.claimDaily(s);
@@ -143,7 +144,13 @@ setupPanels({
   },
   confirmErase: () => M.eraseModal(() => { resetting = true; localStorage.removeItem(C.saveKey); location.reload(); }),
   showCredits: () => M.creditsModal(),
+  restartTutorial: () => { document.querySelectorAll('.modal-back').forEach(m => m.remove()); selectTab('mine'); restartTutorial(); },
+  saveNow: () => { save(s); banner('💾 Partie sauvegardée'); },
 });
+
+// ---------- Bouton ⚙️ : tous les paramètres dans une fenêtre ----------
+$('#gems').addEventListener('click', () => selectTab('shop'));
+$('#settings-btn').addEventListener('click', () => openModal({ title: '⚙️ Paramètres', body: settingsView(s), actions: [{ label: 'Fermer' }] }));
 
 // ---------- Taps ----------
 const asteroidBtn = $('#asteroid');
@@ -154,7 +161,7 @@ function doTap(x, y) {
   const L = C.layers[G.layer(s)];
   Scene.bump();
   Scene.burst(x, y, L.color, 7);
-  Scene.floatText(x, y - 20, `+${fmt(value)}`);
+  if (s.settings.floatingText) Scene.floatText(x, y - 20, `+${fmt(value)}`);
   sfx('tap');
   vibrate(s.settings.vibration);
   // gemme rare au tap, plafonnée par jour

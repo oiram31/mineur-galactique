@@ -26,7 +26,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
   display: flex; flex-direction: column; background: var(--bg);
   padding-top: var(--safe-top);
 }
-#bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(circle at 50% 30%, #1d1d4a 0%, var(--bg) 70%); filter: hue-rotate(var(--hue)); transition: background 1s; }
+#bg { position: absolute; inset: 0; z-index: 0; background: url(images/fond.webp) center / cover, radial-gradient(circle at 50% 30%, #1d1d4a 0%, var(--bg) 70%); filter: hue-rotate(var(--hue)); transition: background 1s; }
 #top, #scene, #buy-mode, #panel, #tabs { position: relative; z-index: 1; }
 
 /* ---------- Barre du haut ---------- */
@@ -37,6 +37,11 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 #ore { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .unit { color: var(--muted); font-size: 14px; }
 .gem-chip { background: #1b2b40; border-radius: 99px; padding: 6px 12px; min-height: 40px; font-weight: 700; color: var(--gem); white-space: nowrap; }
+.top-actions { display: flex; gap: 6px; align-items: center; }
+.icon-btn { width: 44px; height: 44px; border-radius: 50%; background: #ffffff14; font-size: 20px; display: grid; place-items: center; }
+.slider { display: flex; align-items: center; gap: 8px; width: 55%; }
+.slider input { flex: 1; min-width: 0; accent-color: var(--accent); height: 32px; }
+.slider-value { width: 44px; text-align: right; font-size: 14px; color: var(--muted); }
 .layer-line { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 14px; }
 #layer-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55%; }
 #layer-bar { flex: 1; height: 8px; border-radius: 4px; background: #ffffff1f; overflow: hidden; }
@@ -59,9 +64,10 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .crack { transition: opacity .6s; }
 #event-layer { position: absolute; inset: 0; pointer-events: none; }
 .meteor, .comet { position: absolute; left: 0; top: 0; pointer-events: auto; background: none; padding: 0; will-change: transform; }
-.meteor { width: 64px; height: 64px; }
-.comet { width: 48px; height: 48px; }
-.meteor svg, .comet svg { width: 100%; height: 100%; overflow: visible; }
+.meteor { width: 104px; height: 104px; }
+.comet { width: 72px; height: 72px; }
+.meteor svg, .comet svg, .meteor img, .comet img { width: 100%; height: 100%; overflow: visible; display: block; pointer-events: none; }
+.card .icon img { width: 44px; height: 44px; object-fit: contain; display: block; margin: auto; }
 
 /* ---------- Sélecteur d'achat et onglets ---------- */
 #buy-mode { display: flex; gap: 6px; padding: 6px 12px; background: #0b0b1ecc; }

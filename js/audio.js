@@ -1,6 +1,6 @@
 // Sons et musique générés par Web Audio : aucun fichier.
 let ctx = null, master = null, musicNodes = null;
-let soundOn = true;
+let soundOn = true, sfxVolume = 0.7, musicVolume = 0.5;
 
 function ensure() {
   if (!ctx) {
@@ -8,7 +8,7 @@ function ensure() {
     if (!AC) return null;
     ctx = new AC();
     master = ctx.createGain();
-    master.gain.value = 0.5;
+    master.gain.value = sfxVolume;
     master.connect(ctx.destination);
   }
   if (ctx.state === 'suspended') ctx.resume();
@@ -54,6 +54,12 @@ const SOUNDS = {
 };
 
 export function setSound(on) { soundOn = on; }
+// Volumes de 0 à 1 : effets et musique réglés séparément
+export function setVolumes(sfx, music) {
+  sfxVolume = sfx; musicVolume = music;
+  if (master) master.gain.value = sfxVolume;
+  if (musicNodes) musicNodes.gain.gain.setTargetAtTime(MUSIC_MAX * musicVolume, ctx.currentTime, 0.3);
+}
 export function unlockAudio() { ensure(); }
 
 export function sfx(name) {
@@ -62,6 +68,7 @@ export function sfx(name) {
 }
 
 // Nappe musicale douce : accords lents, filtrés
+const MUSIC_MAX = 0.12;
 const CHORDS = [[220, 277.2, 329.6], [196, 246.9, 293.7], [174.6, 220, 261.6], [196, 246.9, 329.6]];
 export function setMusic(on) {
   if (!on) {
@@ -71,8 +78,8 @@ export function setMusic(on) {
   if (musicNodes || !ensure()) return;
   const gain = ctx.createGain(), filter = ctx.createBiquadFilter();
   filter.type = 'lowpass'; filter.frequency.value = 700;
-  gain.gain.value = 0; gain.gain.setTargetAtTime(0.06, ctx.currentTime, 2);
-  filter.connect(gain).connect(master);
+  gain.gain.value = 0; gain.gain.setTargetAtTime(MUSIC_MAX * musicVolume, ctx.currentTime, 2);
+  filter.connect(gain).connect(ctx.destination);
   const oscs = CHORDS[0].flatMap(f => [0, 4].map(det => {
     const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f; o.detune.value = det; o.connect(filter); o.start(); return o;
   }));

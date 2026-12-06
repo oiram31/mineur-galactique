@@ -52,6 +52,13 @@ export function checkNovelties(s) {
   if (G.wormholeOpen(s)) novelty('galaxy');
 }
 
+// Relance le tutoriel depuis le début (bouton des paramètres)
+export function restartTutorial() {
+  const t = tut();
+  t.step = 0; t.done = false;
+  showStep();
+}
+
 export function initTutorial(stateGetter) {
   getState = stateGetter;
   G.on('tap', () => advance(0));

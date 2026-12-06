@@ -52,3 +52,8 @@ Générateurs dévoilés : 4 premiers en 4 min 20, 5e à 11 min, 6e à 27 min, 7
 - Icônes de générateurs : emojis (texte, aucune image à fournir).
 - Rattrapage après saut : +39 % en médiane ; quelques sauts semblent plus lents en temps calendaire à cause de la nuit entre deux sessions.
 - Écart max entre deux achats du joueur simulé : 5 min vers 59 min (il économise pour la Station de forage) ; des niveaux de foreuse restent achetables entre-temps.
+
+## Version 1.1.0
+
+- Images fournies par le créateur (dossier `images/`, originaux dans `images/src/`) : astéroïde (teinté en code selon la couche), 10 drones, météorite, comète, fond d'écran, icônes de l'appli. Le damier gris dessiné dans les images a été retiré (remplissage depuis les bords ; transparence des traînées calculée d'après la saturation). Sans images, le jeu retombe sur les dessins SVG.
+- Bouton ⚙️ en haut : fenêtre de paramètres complète (effets sonores et volume, musique et volume, notation, nombres flottants, économie de batterie, vibration, confirmation du saut, revoir le tutoriel, sauvegarder, exporter, importer, tout effacer, crédits). Le bouton 💎 ouvre la boutique.
