@@ -77,3 +77,4 @@ Générateurs dévoilés : 4 premiers en 4 min 20, 5e à 11 min, 6e à 27 min, 7
 - Vérifié : chargement, images, service worker actif (jeu sans connexion), sauvegarde gardée après rechargement.
 - Pourquoi : sur claude.ai, Safari (iPhone) efface la sauvegarde du jeu intégré à la fermeture, et la barre de Claude ne peut pas être retirée.
 - Mettre à jour le site : `git push origin main` puis `git push origin main:gh-pages`, en incrémentant `CACHE` dans `sw.js` et `version` dans `config.js`.
+- 1.3.3 à 1.3.8 (iPhone) : pas de sélection de texte à l'appui long ; service worker sans cache HTTP et rechargement automatique à chaque mise à jour ; barre d'état `black` au lieu de `black-translucent` (avec ce dernier, l'iPhone en plein écran retirait 59 px en bas : page de 793 px sur un écran de 852). Ce réglage est mémorisé à la création de l'icône : il a fallu la recréer. Créateur : Mario.
