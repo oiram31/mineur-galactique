@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0b0b1e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mineur">
+  <title>Mineur Galactique</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="bg"></div>
+    <header id="top">
+      <div class="top-row">
+        <div class="ore-box"><span id="ore">0</span><span class="unit">minerai</span></div>
+        <button id="gems" class="gem-chip" aria-label="Gemmes">💎 <span id="gem-count">0</span></button>
+      </div>
+      <div class="top-row small">
+        <span id="pps">0 /s</span>
+        <span id="depth">0 m</span>
+      </div>
+      <div class="layer-line">
+        <span id="layer-name">Croûte de poussière</span>
+        <div id="layer-bar" role="progressbar" aria-label="Progression vers la couche suivante"><div id="layer-fill"></div></div>
+      </div>
+      <div id="pills"></div>
+    </header>
+
+    <section id="scene">
+      <canvas id="fx-back"></canvas>
+      <button id="asteroid" aria-label="Taper l'astéroïde pour extraire du minerai"></button>
+      <canvas id="fx"></canvas>
+      <div id="event-layer"></div>
+    </section>
+
+    <div id="buy-mode" role="radiogroup" aria-label="Quantité d'achat"></div>
+    <main id="panel" tabindex="-1"></main>
+    <nav id="tabs"></nav>
+
+    <div id="bubble" hidden></div>
+    <div id="banner-root"></div>
+    <div id="modal-root"></div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

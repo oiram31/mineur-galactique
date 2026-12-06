@@ -1,0 +1,54 @@
+# Avancement — Mineur Galactique
+
+Suivi tenu par Claude Code. À lire avec `PLAN.md` au début de chaque session.
+
+## Phases
+
+- [x] 1. Fondations : structure, `config.js` complet, `economy.js`, `format.js`, premiers tests
+- [x] 2. Cœur du jeu : astéroïde et tap, foreuse et améliorations de tap, 10 générateurs, paliers, laboratoire, barre du haut, onglets Mine et Drones, sélecteur ×1 / ×10 / ×100 / Max
+- [x] 3. Profondeur : 10 couches, couleurs, fissures, barre de progression, message de nouvelle couche
+- [x] 4. Sauvegarde : automatique, migration, gains hors ligne et fenêtre de retour, export et import
+- [x] 5. Vie et sensations : météorites, comètes, effets en cours, drones en orbite, particules, vibration, sons et musique
+- [x] 6. Saut hyperespace : cristaux, poussière, Atelier stellaire complet, animation
+- [x] 7. Gemmes : boutique, récompense quotidienne, missions, apparences
+- [x] 8. Succès et accueil : 95 succès, statistiques, tutoriel, bulles de nouveauté, réglages
+- [x] 9. Galaxies : trou de ver, matière noire, 5 galaxies, pouvoirs, mode infini, écran de fin
+- [x] 10. Finitions : PWA (manifest, service worker, icônes générées), mode test, simulation et équilibrage, vérification à 360 px
+
+## Simulation finale (`node tools/simulation.mjs`)
+
+| Moment | Obtenu | Cible | OK |
+| --- | --- | --- | --- |
+| Premier drone (min) | 1,1 | 1 | ✅ |
+| Couche 2 (min) | 3,4 | 3 | ✅ |
+| Couche 3 (min) | 20,4 | 20 | ✅ |
+| Couche 4 (min) | 55,8 | 60 | ✅ |
+| Couche 5 (min) | 117,3 | 120 | ✅ |
+| Premier saut (jour) | 2 | 2 | ✅ |
+| Couche 6 (jour) | 4 | 4 | ✅ |
+| Couche 7 (jour) | 6 | 7 | ✅ |
+| Couche 8 (jour) | 9 | 9 | ✅ |
+| Couche 9 (jour) | 12 | 12 | ✅ |
+| Couche 10 / galaxie 1 (jour) | 16 | 16 | ✅ |
+
+Galaxies 2 à 5 : 13,6 / 13,6 / 13,8 / 11,6 jours (cible 10 à 20) ; les 5 galaxies en 68 jours. Premier saut : 13 cristaux.
+Générateurs dévoilés : 4 premiers en 4 min 20, 5e à 11 min, 6e à 27 min, 7e à 56 min, 8e à 1 h 38.
+
+## Vérifications
+
+- Tests : 18 / 18 passent (`node --test tests/*.test.mjs`).
+- Navigateur, écran de 360 px : aucun débordement horizontal ; parcours testé du premier tap jusqu'à la galaxie 6 (saut, Atelier, 5 trous de ver, écran de fin, météorite, absence de 8 h) sans erreur JavaScript.
+- Seule erreur console : le navigateur intégré à l'appli Claude refuse d'enregistrer le service worker (le fichier est bien servi). À vérifier sur un vrai téléphone ou dans Chrome.
+
+## Choix faits là où le plan ne précisait pas
+
+- **Rendement par galaxie** (`yield` dans `config.js` : 1 / 0,7 / 0,4 / 0,15 / 0,05, puis ×0,5 par galaxie infinie) : sans lui, la matière noire et les succès conservés rendaient les galaxies 4 et 5 bouclées en 1 à 3 jours au lieu de 10 à 20. Il multiplie le multiplicateur global.
+- « Jour N » de la simulation = le N-ième jour de jeu (1,3 jour écoulé = jour 2).
+- Mode infini : 1 matière noire par galaxie, comme les autres (lecture la plus simple de « rapporte 1 matière noire de plus »).
+- Les effets temporaires (Turbo, Ruée…) ne s'écoulent que jeu ouvert ; les gains hors ligne n'en tiennent pas compte.
+- Les missions se réclament avec un bouton (pastille rouge quand une est terminée) ; le bonus de 5 gemmes tombe avec la 3e.
+- Un générateur dévoilé le reste après un saut (« n'a jamais eu »).
+- Les apparences d'astéroïde changent la forme ; la couleur de la couche reste visible sur le contour.
+- Icônes de générateurs : emojis (texte, aucune image à fournir).
+- Rattrapage après saut : +39 % en médiane ; quelques sauts semblent plus lents en temps calendaire à cause de la nuit entre deux sessions.
+- Écart max entre deux achats du joueur simulé : 5 min vers 59 min (il économise pour la Station de forage) ; des niveaux de foreuse restent achetables entre-temps.
