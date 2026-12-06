@@ -26,8 +26,8 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 [hidden] { display: none !important; }
 
 #app {
-  /* fixé sur tout l'écran : en appli plein écran sur iPhone, 100dvh laissait une bande noire en bas */
-  position: fixed; top: 0; left: 0; right: 0; height: var(--app-h, 100%); max-width: 520px; margin: 0 auto; overflow: hidden;
+  /* fixé sur toute la page visible */
+  position: fixed; inset: 0; max-width: 520px; margin: 0 auto; overflow: hidden;
   display: flex; flex-direction: column; background: var(--bg);
   padding-top: var(--safe-top);
 }

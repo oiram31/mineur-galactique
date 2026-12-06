@@ -34,19 +34,6 @@ function save(state = s, now = true) {
   if (now || Date.now() - lastCloud > 60000) { lastCloud = Date.now(); pushCloud(serialize(state)); }
 }
 
-// ---------- Hauteur réelle de l'écran ----------
-// En appli plein écran sur iPhone, la page croit l'écran plus petit (bande vide sous les onglets) :
-// on prend alors la hauteur physique de l'écran.
-function fitScreen() {
-  const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
-  const portrait = innerHeight >= innerWidth;
-  const h = standalone && portrait ? Math.max(innerHeight, screen.height) : innerHeight;
-  document.documentElement.style.setProperty('--app-h', h + 'px');
-}
-fitScreen();
-addEventListener('resize', fitScreen);
-addEventListener('orientationchange', () => setTimeout(fitScreen, 300));
-
 // ---------- Apparence ----------
 function renderAsteroid() {
   const L = C.layers[G.layer(s)];
