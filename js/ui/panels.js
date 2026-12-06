@@ -372,6 +372,8 @@ export function settingsView(s) {
     h('h2', {}, 'À propos'),
     h('button', { class: 'btn secondary wide', onclick: () => ui.showCredits() }, 'Crédits'),
     h('p', { class: 'hint' }, `${C.title} · version ${C.version} · créé par ${C.creator}`),
+    // mesures d'écran, utiles pour régler l'affichage sur un téléphone précis
+    h('p', { class: 'hint' }, `Écran : ${innerWidth}×${innerHeight} · physique ${screen.width}×${screen.height} · jeu ${Math.round(document.getElementById('app').getBoundingClientRect().height)} · ${navigator.standalone === true || matchMedia('(display-mode: standalone)').matches ? 'plein écran' : 'navigateur'}`),
   ];
 }
 
