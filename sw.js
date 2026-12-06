@@ -1,5 +1,5 @@
 // Fonctionnement hors connexion : tout le jeu est mis en cache à l'installation.
-const CACHE = 'mineur-v8';
+const CACHE = 'mineur-v9';
 const FILES = [
   './', 'index.html', 'style.css', 'manifest.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
