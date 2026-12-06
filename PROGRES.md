@@ -69,3 +69,4 @@ Générateurs dévoilés : 4 premiers en 4 min 20, 5e à 11 min, 6e à 27 min, 7
 - `localStorage` passe par une enveloppe sûre (`safeStorage`) : le jeu marche même si le navigateur le refuse.
 - Pour republier après un changement : `publish_files` avec le slug `49e02442-e659-4575-bc76-37e11275b6b5`.
 - Non vérifié : le navigateur intégré de l'appli n'est pas connecté à claude.ai, la page publiée n'a pas été ouverte par Claude.
+- 1.3.1 : indicateur « où est sauvegardée ta partie » dans les paramètres, et avertissement si aucune sauvegarde n'est possible. Vérifié sur la page publique sans connexion : la partie est gardée par le navigateur après rechargement.

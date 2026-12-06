@@ -361,6 +361,7 @@ export function settingsView(s) {
     toggleRow('Confirmer avant un saut hyperespace', st.confirmJump, v => { st.confirmJump = v; }),
     h('button', { class: 'btn secondary wide', onclick: () => ui.restartTutorial() }, 'Revoir le tutoriel'),
     h('h2', {}, 'Sauvegarde'),
+    h('p', { class: 'hint' }, ui.saveStatus()),
     h('button', { class: 'btn secondary wide', onclick: () => ui.saveNow() }, 'Sauvegarder maintenant'),
     h('div', { style: 'height:8px' }),
     h('button', { class: 'btn secondary wide', onclick: () => { exportArea.hidden = false; exportArea.value = ui.exportText(); exportArea.select(); navigator.clipboard?.writeText(exportArea.value).catch(() => {}); } }, 'Exporter (copier le texte)'),

@@ -74,6 +74,19 @@ export function migrate(data) {
   return s;
 }
 
+// Vrai si le navigateur garde vraiment les données (écriture puis relecture)
+export function localSaveWorks() {
+  try {
+    const k = C.saveKey + '-test';
+    globalThis.localStorage.setItem(k, '1');
+    const ok = globalThis.localStorage.getItem(k) === '1';
+    globalThis.localStorage.removeItem(k);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
 export function serialize(s) {
   return JSON.stringify(s);
 }

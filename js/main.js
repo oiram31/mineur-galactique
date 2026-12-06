@@ -5,8 +5,8 @@ import * as E from './economy.js';
 import * as Ev from './events.js';
 import * as D from './daily.js';
 import * as S from './shop.js';
-import { load, save as saveLocal, exportSave, importSave, newState, migrate, serialize, safeStorage } from './state.js';
-import { initCloud, pushCloud, deleteCloud } from './cloud.js';
+import { load, save as saveLocal, exportSave, importSave, newState, migrate, serialize, safeStorage, localSaveWorks } from './state.js';
+import { initCloud, pushCloud, deleteCloud, cloudReady } from './cloud.js';
 import { checkAchievements, unlock } from './achievements.js';
 import { formatNumber } from './format.js';
 import { sfx, setSound, setMusic, setVolumes, unlockAudio } from './audio.js';
@@ -20,7 +20,8 @@ import { initTutorial, checkNovelties, restartTutorial } from './ui/tutorial.js'
 // ---------- État ----------
 const loaded = load();
 let s = loaded.state;
-const localSavedAt = loaded.fresh ? 0 : s.lastSeen; // date de la sauvegarde locale, avant que le jeu tourne
+const localSavedAt = loaded.fresh ? 0 : s.lastSeen;
+const localOk = localSaveWorks(); // le navigateur garde-t-il la partie ? // date de la sauvegarde locale, avant que le jeu tourne
 let speed = 1, buyMode = 1, activeTab = 'mine', seenAch = Object.keys(s.achievements).length;
 let lastTick = Date.now(), hiddenAt = 0, lastPurchase = Date.now(), resetting = false;
 const fmt = n => formatNumber(n, s.settings.notation);
@@ -155,6 +156,7 @@ setupPanels({
   confirmErase: () => M.eraseModal(() => { resetting = true; safeStorage.removeItem(C.saveKey); deleteCloud().finally(() => location.reload()); }),
   showCredits: () => M.creditsModal(),
   restartTutorial: () => { document.querySelectorAll('.modal-back').forEach(m => m.remove()); selectTab('mine'); restartTutorial(); },
+  saveStatus: () => (cloudReady() ? 'Ta partie est sauvegardée dans ton compte Claude (et sur cet appareil).' : localOk ? 'Ta partie est sauvegardée sur cet appareil, dans ce navigateur.' : 'Attention : ce navigateur ne garde pas ta partie. Utilise Exporter pour la conserver.'),
   saveNow: () => { save(s); banner('💾 Partie sauvegardée'); },
 });
 
@@ -290,6 +292,10 @@ setInterval(logicTick, 100);
 
 // Sauvegarde du compte Claude : on garde la plus récente des deux
 initCloud().then(remote => {
+  if (!remote && !localOk) {
+    openModal({ title: 'Sauvegarde impossible ici', body: ['Ce navigateur ne garde pas ta partie : elle sera perdue en fermant la page.', 'Connecte-toi à Claude pour la sauvegarder dans ton compte, ou utilise Paramètres ⚙️ › Exporter pour garder un texte de sauvegarde, que tu pourras importer plus tard.'] });
+    return;
+  }
   if (!remote || resetting) return;
   let rs = null;
   try { if (remote.json) rs = migrate(JSON.parse(remote.json)); } catch { rs = null; }
