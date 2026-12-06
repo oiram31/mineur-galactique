@@ -2,7 +2,7 @@
 // Pour changer de thème (pirate, potager…), il suffit de modifier ce fichier.
 
 export const CONFIG = {
-  version: '1.3.8',
+  version: '1.4.0',
   title: 'Mineur Galactique',
   creator: 'Mario',
   saveKey: 'mineur-galactique-save',

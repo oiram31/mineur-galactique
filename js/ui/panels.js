@@ -259,10 +259,10 @@ const shop = {
 // ---------- Plus : succès, statistiques, apparences, réglages ----------
 let moreTab = 'ach';
 const more = {
-  key: s => [moreTab, moreTab === 'ach' ? Object.keys(s.achievements).length : '', moreTab === 'look' ? JSON.stringify(s.cosmetics) : ''].join('|'),
+  key: s => [Math.floor(G.gameProgress(s) * 1000), s.galaxy, moreTab, moreTab === 'ach' ? Object.keys(s.achievements).length : '', moreTab === 'look' ? JSON.stringify(s.cosmetics) : ''].join('|'),
   build(s, refs) {
     const tabs = [['ach', 'Succès'], ['stats', 'Stats'], ['look', 'Apparences'], ['settings', 'Réglages']];
-    const out = [h('div', { class: 'subtabs', role: 'tablist' }, tabs.map(([id, label]) =>
+    const out = [progressView(s), h('div', { class: 'subtabs', role: 'tablist' }, tabs.map(([id, label]) =>
       h('button', { role: 'tab', 'aria-selected': String(moreTab === id), onclick: () => { moreTab = id; if (id === 'stats') ui.openedStats(); ui.refresh(); } }, label)))];
     if (moreTab === 'ach') out.push(...achievementsView(s));
     if (moreTab === 'stats') { refs.stats = h('div'); out.push(refs.stats); }
@@ -278,6 +278,29 @@ const more = {
     }
   },
 };
+
+// Encadré « Progression du jeu » : où on en est avant la fin des 5 galaxies
+function progressView(s) {
+  const total = C.galaxies.length, pct = G.gameProgress(s) * 100;
+  const done = Math.min(s.galaxy - 1, total);
+  const lines = [];
+  if (s.galaxy > total) {
+    lines.push('Les 5 galaxies sont terminées : bravo !', `Mode infini : galaxie ${s.galaxy}.`);
+  } else {
+    const best = Math.round(s.galaxyBest * 100);
+    const next = C.layers[G.layer(s) + 1];
+    lines.push(`Galaxie ${s.galaxy} / ${total} : ${galaxyName(s.galaxy)} · ${best} % parcourus`);
+    lines.push(next
+      ? `Prochaine couche : ${next.name} à ${formatDepth(next.start * G.mods(s).depthMult, s.settings.notation)}`
+      : 'Cœur stellaire atteint : le trou de ver est ouvert (onglet Saut).');
+  }
+  lines.push(`Galaxies terminées : ${done} / ${total} · Succès : ${Object.keys(s.achievements).length} / ${ACHIEVEMENTS.length}`);
+  const shown = pct >= 100 ? '100' : pct.toFixed(1).replace('.', ',');
+  return h('div', { class: 'jump-box' },
+    h('div', { class: 'big' }, `Progression du jeu : ${shown} %`),
+    h('div', { class: 'progress' }, h('div', { style: `width:${Math.min(100, pct)}%` })),
+    ...lines.map(t => h('p', { class: 'hint', style: 'margin:4px 0' }, t)));
+}
 
 function achievementsView(s) {
   const n = Object.keys(s.achievements).length;

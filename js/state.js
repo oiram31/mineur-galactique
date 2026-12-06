@@ -23,6 +23,7 @@ export function newState(now = Date.now()) {
     maxLayerRun: 0,
     // galaxie en cours (remise à zéro au trou de ver)
     oreGalaxy: 0, crystals: 0, dust: 0, atelier: {},
+    galaxyBest: 0, // meilleure progression (0 à 1) atteinte dans la galaxie, ne recule pas au saut
     // permanent
     galaxy: 1, darkMatter: 0, powers: [],
     gems: 0, oreLife: 0,

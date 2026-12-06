@@ -91,11 +91,25 @@ export function grantSeconds(s, seconds, minTaps = 0) {
   return amount;
 }
 
+// Avancée dans la galaxie en cours, de 0 (début) à 1 (Cœur stellaire atteint)
+export function galaxyProgress(s) {
+  const n = C.layers.length - 1;
+  return Math.min(1, (layer(s) + E.layerProgress(depth(s), mods(s).depthMult)) / n);
+}
+
+// Avancée dans tout le jeu (les 5 galaxies), de 0 à 1
+export function gameProgress(s) {
+  const total = C.galaxies.length;
+  if (s.galaxy > total) return 1;
+  return (s.galaxy - 1 + s.galaxyBest) / total;
+}
+
 // ---------- Boucle logique ----------
 let autoBuyTimer = 0;
 export function tick(s, dt) {
   if (!(dt > 0)) return;
   addOre(s, pps(s) * dt);
+  s.galaxyBest = Math.max(s.galaxyBest, galaxyProgress(s));
   for (const k of Object.keys(s.effects)) s.effects[k] = Math.max(0, s.effects[k] - dt);
   s.stats.playTime += dt;
   s.today.playTime += dt;
@@ -245,7 +259,7 @@ export function wormhole(s) {
   s.darkMatter += C.darkMatterPerGalaxy;
   s.stats.galaxies++;
   s.galaxy++;
-  s.crystals = 0; s.dust = 0; s.atelier = {}; s.oreGalaxy = 0;
+  s.crystals = 0; s.dust = 0; s.atelier = {}; s.oreGalaxy = 0; s.galaxyBest = 0;
   resetRun(s);
   if (canAutoBuy(s)) s.autoBuy = true;
   emit('wormhole', finished);
