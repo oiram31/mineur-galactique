@@ -5,7 +5,8 @@ import * as E from './economy.js';
 import * as Ev from './events.js';
 import * as D from './daily.js';
 import * as S from './shop.js';
-import { load, save, exportSave, importSave, newState } from './state.js';
+import { load, save as saveLocal, exportSave, importSave, newState, migrate, serialize, safeStorage } from './state.js';
+import { initCloud, pushCloud, deleteCloud } from './cloud.js';
 import { checkAchievements, unlock } from './achievements.js';
 import { formatNumber } from './format.js';
 import { sfx, setSound, setMusic, setVolumes, unlockAudio } from './audio.js';
@@ -19,10 +20,18 @@ import { initTutorial, checkNovelties, restartTutorial } from './ui/tutorial.js'
 // ---------- État ----------
 const loaded = load();
 let s = loaded.state;
+const localSavedAt = loaded.fresh ? 0 : s.lastSeen; // date de la sauvegarde locale, avant que le jeu tourne
 let speed = 1, buyMode = 1, activeTab = 'mine', seenAch = Object.keys(s.achievements).length;
 let lastTick = Date.now(), hiddenAt = 0, lastPurchase = Date.now(), resetting = false;
 const fmt = n => formatNumber(n, s.settings.notation);
 M.setFormatter(fmt);
+
+// Sauvegarde : locale à chaque fois ; dans le compte Claude au plus toutes les 60 s, ou tout de suite si now est vrai
+let lastCloud = 0;
+function save(state = s, now = true) {
+  saveLocal(state);
+  if (now || Date.now() - lastCloud > 60000) { lastCloud = Date.now(); pushCloud(serialize(state)); }
+}
 
 // ---------- Apparence ----------
 function renderAsteroid() {
@@ -140,10 +149,10 @@ setupPanels({
   applySettings,
   exportText: () => exportSave(s),
   importText: text => {
-    try { const imported = importSave(text); resetting = true; save(imported); location.reload(); }
+    try { const imported = importSave(text); resetting = true; saveLocal(imported); pushCloud(serialize(imported)).finally(() => location.reload()); }
     catch { openModal({ title: 'Import impossible', body: ['Ce texte de sauvegarde est illisible.'] }); }
   },
-  confirmErase: () => M.eraseModal(() => { resetting = true; localStorage.removeItem(C.saveKey); location.reload(); }),
+  confirmErase: () => M.eraseModal(() => { resetting = true; safeStorage.removeItem(C.saveKey); deleteCloud().finally(() => location.reload()); }),
   showCredits: () => M.creditsModal(),
   restartTutorial: () => { document.querySelectorAll('.modal-back').forEach(m => m.remove()); selectTab('mine'); restartTutorial(); },
   saveNow: () => { save(s); banner('💾 Partie sauvegardée'); },
@@ -229,7 +238,7 @@ function handleReturn(now) {
 
 document.addEventListener('visibilitychange', () => {
   const now = Date.now();
-  if (document.hidden) { hiddenAt = now; if (!resetting) save(s, localStorage, now); }
+  if (document.hidden) { hiddenAt = now; if (!resetting) save(s); }
   else if (hiddenAt && now - hiddenAt > C.hiddenAfterSeconds * 1000) { handleReturn(now); lastTick = now; }
 });
 window.addEventListener('pagehide', () => { if (!resetting) save(s); });
@@ -260,7 +269,7 @@ function logicTick() {
     refreshBadges();
     Scene.setCracks(E.layerProgress(G.depth(s), G.mods(s).depthMult));
   }
-  if ((accSave += dt) >= C.saveEverySeconds && !resetting) { accSave = 0; save(s, localStorage, now); }
+  if ((accSave += dt) >= C.saveEverySeconds && !resetting) { accSave = 0; save(s, false); }
 }
 
 // ---------- Démarrage ----------
@@ -278,6 +287,25 @@ if (loaded.corrupted) openModal({ title: 'Sauvegarde illisible', body: ['Ta sauv
 if (loaded.fresh) M.galaxyIntroModal(1);
 else handleReturn(Date.now());
 setInterval(logicTick, 100);
+
+// Sauvegarde du compte Claude : on garde la plus récente des deux
+initCloud().then(remote => {
+  if (!remote || resetting) return;
+  let rs = null;
+  try { if (remote.json) rs = migrate(JSON.parse(remote.json)); } catch { rs = null; }
+  if (rs && rs.lastSeen > localSavedAt) adoptState(rs);
+  else save(s);
+});
+function adoptState(next) {
+  s = next;
+  document.querySelectorAll('.modal-back').forEach(m => m.remove());
+  if (s.tutorial.done) $('#bubble').hidden = true;
+  seenAch = Object.keys(s.achievements).length;
+  applySettings(); applyLook(); updateTopbar(s);
+  panelKey = null; refreshPanel();
+  saveLocal(s);
+  handleReturn(Date.now());
+}
 
 // Premier geste : débloque le son (exigé par les navigateurs)
 window.addEventListener('pointerdown', () => { unlockAudio(); if (s.settings.music) setMusic(true); }, { once: true });

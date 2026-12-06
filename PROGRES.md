@@ -61,3 +61,11 @@ Générateurs dévoilés : 4 premiers en 4 min 20, 5e à 11 min, 6e à 27 min, 7
 ## Version 1.2.0
 
 - Images du créateur pour les 7 apparences d'astéroïde (dont « Trou de ver »), les 4 fonds d'écran de la boutique et 16 icônes d'interface (gemme, onglets, foreuse, laboratoire, Atelier, boutique, missions, succès). Vignettes d'aperçu dans la boutique et dans Apparences.
+
+## Version 1.3.0 — publié sur Claude
+
+- Artefact Claude « Mineur Galactique » : https://claude.ai/artifact/A86z2h7m7y2oBQoGvaqp3v (publié depuis les fichiers, sans `images/src/`, `tools/`, `tests/`). Capacités déclarées : `db` et `user`.
+- Sauvegarde dans le compte Claude (`js/cloud.js`, document `data/users/<id>/partie`) : au plus toutes les 60 s, et tout de suite en arrière-plan, après un saut ou un achat en boutique. Au démarrage, la plus récente des deux sauvegardes (compte ou navigateur) l'emporte. « Tout effacer » et « Importer » touchent aussi la sauvegarde du compte.
+- `localStorage` passe par une enveloppe sûre (`safeStorage`) : le jeu marche même si le navigateur le refuse.
+- Pour republier après un changement : `publish_files` avec le slug `49e02442-e659-4575-bc76-37e11275b6b5`.
+- Non vérifié : le navigateur intégré de l'appli n'est pas connecté à claude.ai, la page publiée n'a pas été ouverte par Claude.

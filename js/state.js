@@ -2,6 +2,13 @@
 import { CONFIG as C } from './config.js';
 
 export const SAVE_VERSION = 1;
+
+// localStorage peut manquer ou lever une erreur (page intégrée, navigation privée) : on l'enveloppe
+export const safeStorage = {
+  getItem: k => { try { return globalThis.localStorage?.getItem(k) ?? null; } catch { return null; } },
+  setItem: (k, v) => { try { globalThis.localStorage?.setItem(k, v); } catch { /* sauvegarde locale impossible */ } },
+  removeItem: k => { try { globalThis.localStorage?.removeItem(k); } catch { /* idem */ } },
+};
 const N = C.generators.length;
 
 export function newState(now = Date.now()) {
@@ -71,13 +78,13 @@ export function serialize(s) {
   return JSON.stringify(s);
 }
 
-export function save(s, storage = globalThis.localStorage, now = Date.now()) {
+export function save(s, storage = safeStorage, now = Date.now()) {
   s.lastSeen = Math.max(s.lastSeen, now);
   storage.setItem(C.saveKey, serialize(s));
 }
 
 // Charge la sauvegarde ; si elle est illisible, elle est mise de côté et on repart proprement
-export function load(storage = globalThis.localStorage, now = Date.now()) {
+export function load(storage = safeStorage, now = Date.now()) {
   const raw = storage.getItem(C.saveKey);
   if (!raw) return { state: newState(now), fresh: true };
   try {
