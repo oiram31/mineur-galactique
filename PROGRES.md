@@ -70,3 +70,10 @@ Générateurs dévoilés : 4 premiers en 4 min 20, 5e à 11 min, 6e à 27 min, 7
 - Pour republier après un changement : `publish_files` avec le slug `49e02442-e659-4575-bc76-37e11275b6b5`.
 - Non vérifié : le navigateur intégré de l'appli n'est pas connecté à claude.ai, la page publiée n'a pas été ouverte par Claude.
 - 1.3.1 : indicateur « où est sauvegardée ta partie » dans les paramètres, et avertissement si aucune sauvegarde n'est possible. Vérifié sur la page publique sans connexion : la partie est gardée par le navigateur après rechargement.
+
+## GitHub Pages (version principale pour le téléphone)
+
+- Adresse : https://oiram31.github.io/mineur-galactique/ (dépôt public github.com/oiram31/mineur-galactique, site servi depuis la branche `gh-pages`).
+- Vérifié : chargement, images, service worker actif (jeu sans connexion), sauvegarde gardée après rechargement.
+- Pourquoi : sur claude.ai, Safari (iPhone) efface la sauvegarde du jeu intégré à la fermeture, et la barre de Claude ne peut pas être retirée.
+- Mettre à jour le site : `git push origin main` puis `git push origin main:gh-pages`, en incrémentant `CACHE` dans `sw.js` et `version` dans `config.js`.
