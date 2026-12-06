@@ -57,3 +57,7 @@ Générateurs dévoilés : 4 premiers en 4 min 20, 5e à 11 min, 6e à 27 min, 7
 
 - Images fournies par le créateur (dossier `images/`, originaux dans `images/src/`) : astéroïde (teinté en code selon la couche), 10 drones, météorite, comète, fond d'écran, icônes de l'appli. Le damier gris dessiné dans les images a été retiré (remplissage depuis les bords ; transparence des traînées calculée d'après la saturation). Sans images, le jeu retombe sur les dessins SVG.
 - Bouton ⚙️ en haut : fenêtre de paramètres complète (effets sonores et volume, musique et volume, notation, nombres flottants, économie de batterie, vibration, confirmation du saut, revoir le tutoriel, sauvegarder, exporter, importer, tout effacer, crédits). Le bouton 💎 ouvre la boutique.
+
+## Version 1.2.0
+
+- Images du créateur pour les 7 apparences d'astéroïde (dont « Trou de ver »), les 4 fonds d'écran de la boutique et 16 icônes d'interface (gemme, onglets, foreuse, laboratoire, Atelier, boutique, missions, succès). Vignettes d'aperçu dans la boutique et dans Apparences.

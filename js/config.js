@@ -2,7 +2,7 @@
 // Pour changer de thème (pirate, potager…), il suffit de modifier ce fichier.
 
 export const CONFIG = {
-  version: '1.1.0',
+  version: '1.2.0',
   title: 'Mineur Galactique',
   creator: 'Thomas',
   saveKey: 'mineur-galactique-save',
@@ -36,6 +36,8 @@ export const CONFIG = {
     meteor: 'images/meteorite.png',
     comet: 'images/comete.png',
     background: 'images/fond.webp',
+    // petites icônes d'interface
+    ui: Object.fromEntries(['gem', 'crystal', 'dust', 'dark', 'turbo', 'warp', 'magnet', 'pickaxe', 'flask', 'anvil', 'trophy', 'gift', 'target', 'portal', 'laser', 'lock'].map(id => [id, `images/ui/${id}.png`])),
   },
 
   // ---------- Couches ----------
@@ -99,14 +101,14 @@ export const CONFIG = {
   },
   skins: {
     asteroid: [
-      { id: 'lune', name: 'Lune creuse', cost: 60, shape: 'moon', fill: '#d8d8d0' },
-      { id: 'glace', name: 'Bloc de glace', cost: 80, shape: 'ice', fill: '#bfefff' },
-      { id: 'lave', name: 'Planète de lave', cost: 100, shape: 'lava', fill: '#ff5a1f' },
-      { id: 'diamant', name: 'Diamant brut', cost: 120, shape: 'diamond', fill: '#e8fbff' },
-      { id: 'donut', name: 'Donut cosmique', cost: 150, shape: 'donut', fill: '#f7a1c4' },
-      { id: 'cube', name: 'Cube géométrique', cost: 150, shape: 'cube', fill: '#7f8fa6' },
+      { id: 'lune', image: 'images/skin-lune.png', name: 'Lune creuse', cost: 60, shape: 'moon', fill: '#d8d8d0' },
+      { id: 'glace', image: 'images/skin-glace.png', name: 'Bloc de glace', cost: 80, shape: 'ice', fill: '#bfefff' },
+      { id: 'lave', image: 'images/skin-lave.png', name: 'Planète de lave', cost: 100, shape: 'lava', fill: '#ff5a1f' },
+      { id: 'diamant', image: 'images/skin-diamant.png', name: 'Diamant brut', cost: 120, shape: 'diamond', fill: '#e8fbff' },
+      { id: 'donut', image: 'images/skin-donut.png', name: 'Donut cosmique', cost: 150, shape: 'donut', fill: '#f7a1c4' },
+      { id: 'cube', image: 'images/skin-cube.png', name: 'Cube géométrique', cost: 150, shape: 'cube', fill: '#7f8fa6' },
     ],
-    exclusiveAsteroid: { id: 'trouver', name: 'Trou de ver', shape: 'wormhole', fill: '#14002b' },
+    exclusiveAsteroid: { id: 'trouver', image: 'images/skin-trouver.png', name: 'Trou de ver', shape: 'wormhole', fill: '#14002b' },
     drones: [
       { id: 'neon', name: 'Néon', cost: 40, colors: ['#39ff14', '#00f0ff', '#ff00e6'] },
       { id: 'or', name: 'Or', cost: 40, colors: ['#ffd700'] },
@@ -115,10 +117,10 @@ export const CONFIG = {
       { id: 'arcenciel', name: 'Arc-en-ciel', cost: 40, colors: ['#ff0000', '#ff8800', '#ffee00', '#00cc44', '#0088ff', '#8800ff'] },
     ],
     backgrounds: [
-      { id: 'nebuleuse', name: 'Nébuleuse', cost: 50, css: 'radial-gradient(circle at 30% 20%, #5b2a86 0%, transparent 55%), radial-gradient(circle at 75% 70%, #a4286a 0%, transparent 50%), #0b0620' },
-      { id: 'aurore', name: 'Aurore', cost: 50, css: 'linear-gradient(170deg, #03141f 0%, #0f5e4f 40%, #1fae8a 55%, #052033 80%)' },
-      { id: 'spirale', name: 'Galaxie spirale', cost: 50, css: 'conic-gradient(from 40deg at 50% 45%, #0a0a2a, #3a2c7a, #0a0a2a, #6d5bd0, #0a0a2a)' },
-      { id: 'ciel', name: 'Ciel rouge', cost: 50, css: 'linear-gradient(180deg, #2a0505 0%, #7a1414 50%, #2a0505 100%)' },
+      { id: 'nebuleuse', image: 'images/fond-nebuleuse.webp', name: 'Nébuleuse', cost: 50, css: 'radial-gradient(circle at 30% 20%, #5b2a86 0%, transparent 55%), radial-gradient(circle at 75% 70%, #a4286a 0%, transparent 50%), #0b0620' },
+      { id: 'aurore', image: 'images/fond-aurore.webp', name: 'Aurore', cost: 50, css: 'linear-gradient(170deg, #03141f 0%, #0f5e4f 40%, #1fae8a 55%, #052033 80%)' },
+      { id: 'spirale', image: 'images/fond-spirale.webp', name: 'Galaxie spirale', cost: 50, css: 'conic-gradient(from 40deg at 50% 45%, #0a0a2a, #3a2c7a, #0a0a2a, #6d5bd0, #0a0a2a)' },
+      { id: 'ciel', image: 'images/fond-ciel-rouge.webp', name: 'Ciel rouge', cost: 50, css: 'linear-gradient(180deg, #2a0505 0%, #7a1414 50%, #2a0505 100%)' },
     ],
   },
 
@@ -249,11 +251,11 @@ export const CONFIG = {
     galaxy: "Un trou de ver s'est ouvert au cœur de l'astéroïde ! Regarde dans l'onglet Saut.",
   },
   tabs: [
-    { id: 'mine', name: 'Mine', icon: '⛏️' },
-    { id: 'drones', name: 'Drones', icon: '🛰️' },
-    { id: 'jump', name: 'Saut', icon: '🌀' },
-    { id: 'shop', name: 'Boutique', icon: '💎' },
-    { id: 'more', name: 'Plus', icon: '☰' },
+    { id: 'mine', name: 'Mine', icon: '⛏️', image: 'images/ui/pickaxe.png' },
+    { id: 'drones', name: 'Drones', icon: '🛰️', image: 'images/gen1.png' },
+    { id: 'jump', name: 'Saut', icon: '🌀', image: 'images/ui/portal.png' },
+    { id: 'shop', name: 'Boutique', icon: '💎', image: 'images/ui/gem.png' },
+    { id: 'more', name: 'Plus', icon: '☰', image: 'images/ui/trophy.png' },
   ],
   suffixes: ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc'],
   eraseWord: 'EFFACER',

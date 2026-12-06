@@ -77,6 +77,10 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 #tabs { display: flex; background: #0e0e24; border-top: 1px solid #ffffff14; padding-bottom: var(--safe-bottom); }
 #tabs button { flex: 1; min-height: 58px; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 13px; color: var(--muted); position: relative; }
 #tabs button .ico { font-size: 21px; line-height: 1; }
+#tabs button .ico img { width: 28px; height: 28px; object-fit: contain; display: block; }
+.gem-chip img { width: 20px; height: 20px; vertical-align: -4px; }
+.tile .thumb { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; align-self: center; }
+.ach .medal img { width: 28px; height: 28px; object-fit: contain; display: block; margin: auto; }
 #tabs button[aria-selected="true"] { color: var(--text); background: #ffffff0d; }
 .badge { position: absolute; top: 8px; right: calc(50% - 20px); width: 11px; height: 11px; border-radius: 50%; background: var(--bad); box-shadow: 0 0 0 2px #0e0e24; }
 

@@ -70,7 +70,9 @@ function imageAsteroid(color) {
 
 export function renderAsteroid({ skin, layerColor, layerColor2, seed }) {
   const r = rng(seed + 7);
-  const img = !skin && C.images?.asteroid ? imageAsteroid(layerColor) : null;
+  const img = skin?.image
+    ? { defs: '', body: `<image href="${skin.image}" x="-98" y="-98" width="196" height="196"/>` }
+    : !skin && C.images?.asteroid ? imageAsteroid(layerColor) : null;
   const fill = skin ? skin.fill : layerColor;
   const fill2 = skin ? skin.fill : (layerColor2 || layerColor);
   asteroidBtn.style.setProperty('--rim', skin ? layerColor : '#0006');

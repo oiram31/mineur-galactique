@@ -15,6 +15,8 @@ export function setupPanels(api) { ui = api; }
 const fmt = n => fmtN(n, ui.state().settings.notation);
 const dep = m => formatDepth(m, ui.state().settings.notation);
 const plural = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
+// Icône d'interface : image si elle existe, sinon l'emoji de secours
+const ico = (name, fallback) => (C.images?.ui?.[name] ? h('img', { src: C.images.ui[name], alt: '', draggable: 'false' }) : fallback);
 
 // ---------- Outils de cartes ----------
 function card({ icon, name, count, lines = [], button, locked, extra }) {
@@ -62,12 +64,12 @@ const mine = {
     const drill = buyButton(() => ui.buyDrill(), 'Améliorer');
     refs.drill = { btn: drill, level: h('span', { class: 'count' }), tap: line() };
     const out = [h('h2', {}, 'Foreuse'),
-      card({ icon: '⛏️', name: 'Foreuse', count: refs.drill.level, lines: [refs.drill.tap, line('+1 minerai de base par tap et par niveau')], button: drill })];
+      card({ icon: ico('pickaxe', '⛏️'), name: 'Foreuse', count: refs.drill.level, lines: [refs.drill.tap, line('+1 minerai de base par tap et par niveau')], button: drill })];
     out.push(h('h2', {}, 'Améliorations de tap'));
     refs.tapUps = C.tapUpgrades.map((u, k) => {
       const done = s.tapUps[k];
       const b = done ? h('div', { class: 'done-mark' }, '✓ Acquise') : buyButton(() => ui.buyTapUp(k));
-      out.push(card({ icon: '🔦', name: u.name, lines: [line(`Chaque tap rapporte +${Math.round(u.pct * 100)} % de la production/s`)], button: b }));
+      out.push(card({ icon: ico('laser', '🔦'), name: u.name, lines: [line(`Chaque tap rapporte +${Math.round(u.pct * 100)} % de la production/s`)], button: b }));
       return { btn: done ? null : b, cost: u.cost };
     });
     if (labVisible(s)) {
@@ -76,7 +78,7 @@ const mine = {
       refs.techs = visibleTechs(s).map(t => {
         const g = C.generators[t.i];
         const b = t.locked ? null : buyButton(() => ui.buyTech(t.i, t.j), 'Rechercher');
-        out.push(card({ icon: '🧪', name: g.techs[t.j], locked: t.locked,
+        out.push(card({ icon: ico('flask', '🧪'), name: g.techs[t.j], locked: t.locked,
           lines: [line(`${g.name} : production ×2`), line(t.locked ? `Se débloque à ${C.techRules[t.j].unlock} exemplaires` : `Prix : ${fmt(t.cost)}`)], button: b }));
         return { btn: b, cost: t.cost };
       });
@@ -171,7 +173,7 @@ const jump = {
       refs.atelier = C.atelier.map(a => {
         const lvl = G.atelierLevel(s, a.id), cost = G.atelierNextCost(s, a.id);
         const b = cost === null ? h('div', { class: 'done-mark' }, '✓ Max') : buyButton(() => ui.buyAtelier(a.id));
-        out.push(card({ icon: '✨', name: a.name, count: a.costs.length > 1 ? h('span', { class: 'count' }, `${lvl}/${a.costs.length}`) : undefined,
+        out.push(card({ icon: ico('anvil', '✨'), name: a.name, count: a.costs.length > 1 ? h('span', { class: 'count' }, `${lvl}/${a.costs.length}`) : undefined,
           lines: [line(a.desc)], button: b }));
         return { btn: cost === null ? null : b, cost };
       });
@@ -210,7 +212,7 @@ const shop = {
     out.push(h('h2', {}, 'Missions du jour'));
     refs.missions = s.missions.list.map((m, k) => {
       const progress = line(), b = m.claimed ? h('div', { class: 'done-mark' }, '✓') : buyButton(() => ui.claimMission(k), `+${m.reward} 💎`);
-      out.push(card({ icon: '🎯', name: D.missionText(m).replace(/\d{4,}/, x => fmt(+x)), lines: [progress], button: b }));
+      out.push(card({ icon: ico('target', '🎯'), name: D.missionText(m).replace(/\d{4,}/, x => fmt(+x)), lines: [progress], button: b }));
       return { m, progress, btn: m.claimed ? null : b };
     });
     out.push(h('p', { class: 'hint' }, s.missions.bonusClaimed ? 'Bonus des 3 missions obtenu ✓' : `Les 3 missions terminées : +${C.missions.allBonus} 💎 de bonus.`));
@@ -219,7 +221,7 @@ const shop = {
     const items = [['turbo', () => ui.buyTurbo()], ['warp', () => ui.buyWarp()], ['magnet', () => ui.buyMagnet()]];
     refs.shop = items.map(([id, fn]) => {
       const it = C.shop[id], b = buyButton(fn);
-      out.push(card({ icon: it.icon, name: it.name, lines: [line(it.desc)], button: b }));
+      out.push(card({ icon: ico(id, it.icon), name: it.name, lines: [line(it.desc)], button: b }));
       return { id, btn: b, cost: it.cost };
     });
 
@@ -231,7 +233,7 @@ const shop = {
       for (const sk of C.skins[kind]) {
         const owned = S.owns(s, sk.id);
         const b = owned ? h('button', { class: 'btn secondary', onclick: () => ui.equip(kind, sk.id) }, 'Choisir') : buyButton(() => ui.buySkin(kind, sk.id));
-        grid.append(h('div', { class: 'tile' }, h('b', {}, sk.name), b));
+        grid.append(h('div', { class: 'tile' }, sk.image ? h('img', { class: 'thumb', src: sk.image, alt: '' }) : null, h('b', {}, sk.name), b));
         if (!owned) refs.skins.push({ btn: b, cost: sk.cost });
       }
       out.push(grid);
@@ -285,7 +287,7 @@ function achievementsView(s) {
       const got = !!s.achievements[a.id];
       const hidden = a.secret && !got;
       return h('div', { class: 'ach' + (got ? '' : ' off') },
-        h('div', { class: 'medal', 'aria-hidden': 'true' }, got ? (a.secret ? '🌟' : '🏅') : '🔒'),
+        h('div', { class: 'medal', 'aria-hidden': 'true' }, got ? (a.secret ? ico('crystal', '🌟') : ico('trophy', '🏅')) : ico('lock', '🔒')),
         h('div', {}, h('div', { class: 't' }, hidden ? '???' : a.name), h('div', { class: 'd' }, hidden ? 'Succès secret' : a.desc)));
     })];
 }
@@ -319,10 +321,10 @@ function looksView(s) {
   for (const [kind, title, list, current] of groups) {
     out.push(h('h2', {}, title));
     const grid = h('div', { class: 'grid2' });
-    const tile = (id, name) => h('div', { class: 'tile' + (current === id ? ' selected' : '') }, h('b', {}, name),
+    const tile = (id, name, image) => h('div', { class: 'tile' + (current === id ? ' selected' : '') }, image ? h('img', { class: 'thumb', src: image, alt: '' }) : null, h('b', {}, name),
       h('button', { class: 'btn secondary', onclick: () => ui.equip(kind, id), disabled: current === id }, current === id ? 'Équipé' : 'Choisir'));
     grid.append(tile('', 'Par défaut'));
-    list.filter(x => S.owns(s, x.id)).forEach(x => grid.append(tile(x.id, x.name)));
+    list.filter(x => S.owns(s, x.id)).forEach(x => grid.append(tile(x.id, x.name, x.image)));
     out.push(grid);
   }
   out.push(h('p', { class: 'hint' }, 'Achète de nouvelles apparences dans la Boutique.'));

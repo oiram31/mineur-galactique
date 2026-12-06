@@ -33,7 +33,7 @@ function applyLook() {
   const g = C.galaxies[s.galaxy - 1];
   document.documentElement.style.setProperty('--hue', `${g ? g.hue : (s.galaxy * 47) % 360}deg`);
   const bg = S.findSkin(s.cosmetics.bg);
-  $('#bg').style.background = bg ? bg.css : '';
+  $('#bg').style.background = bg ? (bg.image ? `url(${bg.image}) center / cover, ${bg.css}` : bg.css) : '';
   renderAsteroid();
   Scene.setDrones(s.gens, S.findSkin(s.cosmetics.drones));
 }
@@ -51,12 +51,13 @@ const tabButtons = {};
 for (const t of C.tabs) {
   const badge = h('span', { class: 'badge', hidden: true });
   const b = h('button', { role: 'tab', 'aria-selected': String(t.id === activeTab), onclick: () => selectTab(t.id) },
-    h('span', { class: 'ico', 'aria-hidden': 'true' }, t.icon), t.name, badge);
+    h('span', { class: 'ico', 'aria-hidden': 'true' }, t.image ? h('img', { src: t.image, alt: '', draggable: 'false' }) : t.icon), t.name, badge);
   b.badge = badge;
   tabButtons[t.id] = b;
   tabsEl.append(b);
 }
 tabsEl.setAttribute('role', 'tablist');
+if (C.images?.ui?.gem) $('#gems').firstChild.replaceWith(h('img', { src: C.images.ui.gem, alt: '' }));
 function selectTab(id) {
   activeTab = id;
   for (const [k, b] of Object.entries(tabButtons)) b.setAttribute('aria-selected', String(k === id));

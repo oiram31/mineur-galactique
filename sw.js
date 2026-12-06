@@ -1,10 +1,13 @@
 // Fonctionnement hors connexion : tout le jeu est mis en cache à l'installation.
-const CACHE = 'mineur-v2';
+const CACHE = 'mineur-v3';
 const FILES = [
   './', 'index.html', 'style.css', 'manifest.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'images/asteroide.png', 'images/meteorite.png', 'images/comete.png', 'images/fond.webp',
   ...Array.from({ length: 10 }, (_, k) => `images/gen${k + 1}.png`),
+  ...['lune', 'glace', 'lave', 'diamant', 'donut', 'cube', 'trouver'].map(id => `images/skin-${id}.png`),
+  ...['nebuleuse', 'aurore', 'spirale', 'ciel-rouge'].map(id => `images/fond-${id}.webp`),
+  ...['gem', 'crystal', 'dust', 'dark', 'turbo', 'warp', 'magnet', 'pickaxe', 'flask', 'anvil', 'trophy', 'gift', 'target', 'portal', 'laser', 'lock'].map(id => `images/ui/${id}.png`),
   'js/config.js', 'js/economy.js', 'js/state.js', 'js/game.js', 'js/events.js', 'js/achievements.js',
   'js/daily.js', 'js/shop.js', 'js/format.js', 'js/audio.js', 'js/debug.js', 'js/main.js',
   'js/ui/dom.js', 'js/ui/topbar.js', 'js/ui/scene.js', 'js/ui/panels.js', 'js/ui/modals.js', 'js/ui/tutorial.js',
