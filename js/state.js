@@ -74,8 +74,18 @@ export function migrate(data) {
   return s;
 }
 
+// Safari (iPhone surtout) efface à la fermeture les données d'un jeu affiché dans une autre page (claude.ai)
+function embeddedInSafari() {
+  let embedded = false;
+  try { embedded = globalThis.top !== globalThis.self; } catch { embedded = true; }
+  const ua = globalThis.navigator?.userAgent || '';
+  const safari = /iPhone|iPad|iPod/.test(ua) || (/Safari/.test(ua) && !/Chrome|Chromium|Edg|Android/.test(ua));
+  return embedded && safari;
+}
+
 // Vrai si le navigateur garde vraiment les données (écriture puis relecture)
 export function localSaveWorks() {
+  if (embeddedInSafari()) return false;
   try {
     const k = C.saveKey + '-test';
     globalThis.localStorage.setItem(k, '1');
