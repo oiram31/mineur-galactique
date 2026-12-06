@@ -1,5 +1,5 @@
 // Fonctionnement hors connexion : tout le jeu est mis en cache à l'installation.
-const CACHE = 'mineur-v7';
+const CACHE = 'mineur-v8';
 const FILES = [
   './', 'index.html', 'style.css', 'manifest.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
@@ -25,7 +25,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
-    fetch(e.request)
+    // no-cache : on redemande toujours au serveur s'il y a plus récent (GitHub Pages garde 10 min en cache)
+    fetch(e.request, { cache: 'no-cache' })
       .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return res; })
       .catch(() => caches.match(e.request, { ignoreSearch: true }))
   );

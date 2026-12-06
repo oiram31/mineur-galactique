@@ -316,7 +316,18 @@ function adoptState(next) {
 // Premier geste : débloque le son (exigé par les navigateurs)
 window.addEventListener('pointerdown', () => { unlockAudio(); if (s.settings.music) setMusic(true); }, { once: true });
 
-if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  // Mise à jour publiée : le nouveau service worker prend la main, on recharge une fois (la partie est sauvegardée avant)
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || reloading) return;
+    reloading = true;
+    save(s);
+    location.reload();
+  });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});
+}
 
 if (new URLSearchParams(location.search).get('debug') === '1') {
   import('./debug.js').then(m => m.initDebug({
